@@ -7,14 +7,13 @@ My desktop setup for Arch Linux. Managed with [chezmoi](https://www.chezmoi.io/)
 ## What it includes
 
 **Desktop Environment**
-- KDE Plasma 6 with Wayland
 - Hyprland tiling window manager
 - Ghostty terminal
 - Waybar, rofi, dunst, hyprlock/hypridle/hyprpaper
 
 **Visual**
 - ODIVM Graphite: pure black (#000000) / white (#ffffff), no hue
-- KDE color scheme + global theme `ODIVM.Graphite`
+- Qt color scheme `ODIVMGraphite` (Qt apps read it via `QT_QPA_PLATFORMTHEME=kde`)
 - Wallpapers + generator (`~/.local/share/wallpapers/ODIVM-Graphite/make-wallpaper.py`)
 - Firefox userChrome, Vencord theme, Ghostty theme
 - Custom VSCodium icon and launchers (VSCodium settings live in a separate repo)
@@ -38,12 +37,12 @@ See `pkglist.txt` for pacman packages and `aurlist.txt` for AUR packages.
 **Quick path (automated)**
 
 ```bash
-curl -fsLS https://raw.githubusercontent.com/caedvx/caedpuccin-plasma/main/install.sh | bash
+curl -fsLS https://raw.githubusercontent.com/caedvx/dotfiles/main/install.sh | bash
 ```
 
 Or with a specific repo URL:
 ```bash
-bash install.sh https://github.com/caedvx/caedpuccin-plasma.git
+bash install.sh https://github.com/caedvx/dotfiles.git
 ```
 
 The script:
@@ -53,7 +52,7 @@ The script:
 
 **Manual path**
 
-1. Clone this repo: `git clone https://github.com/caedvx/caedpuccin-plasma.git ~/dotfiles`
+1. Clone this repo: `git clone https://github.com/caedvx/dotfiles.git ~/dotfiles`
 2. Install [chezmoi](https://www.chezmoi.io/install/)
 3. Apply: `chezmoi init --apply ~/dotfiles`
 
@@ -92,8 +91,7 @@ Before applying, edit these files to match your setup:
 - `dot_config/waybar/` — bar config and style
 - `dot_config/ghostty/config` — Terminal config
 - `dot_config/fastfetch/config.jsonc` — System info display
-- `dot_config/private_kdeglobals` — KDE Plasma theme settings
-- `dot_config/private_plasma-org.kde.plasma.desktop-appletsrc` — Plasma layout and widgets
+- `dot_config/private_kdeglobals` — Qt theme settings
 
 ## Theme
 
@@ -107,7 +105,7 @@ Use dark mode in app settings if available.
 
 ## Wayland notes
 
-Ghostty, Hyprland, and Plasma all use Wayland. Set `QT_QPA_PLATFORM=wayland` for best results if you run Qt apps on X11.
+Ghostty and Hyprland both use Wayland. Set `QT_QPA_PLATFORM=wayland` for best results if you run Qt apps on X11.
 
 ## Backup first
 
